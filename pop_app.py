@@ -3,17 +3,17 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 import matplotlib.font_manager as fm
-
+import os
 # 한글 폰트 설정 (나눔고딕)
 #font_path = os.path.join(os.path.dirname(__file__), 'fonts', 'NanumGothic.ttf')
 font_path = 'fonts/NanumGothic.ttf'
 fm.fontManager.addfont(font_path)
-try:
-    fm.fontManager.addfont('fm.fontManager.addfont(font_path)')
-    plt.rc('font', family='NanumGothic')
-except:
+if os.path.exists(font_path):
+    font_name = fm.FontProperties(fname=font_path).get_name()
+    plt.rc('font', family=font_name)
+    plt.rcParams['axes.unicode_minus'] = False # 마이너스 기호 깨짐 방지
+else:
     plt.rc('font', family='sans-serif')
-plt.rc('axes', unicode_minus=False)
 
 # 데이터 로드 및 결측치 처리
 @st.cache_data
