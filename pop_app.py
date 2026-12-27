@@ -31,12 +31,12 @@ st.sidebar.header("⚙️ 시각화 설정")
 
 # 변수 선택 매핑
 metric_dict = {
-    "인구 (pop)": "pop",
-    "고령화율 (olderRate)": "olderRate",
-    "1인당 GRDP (grdp)": "grdp",
-    "재정자립도 (FinancialRate)": "FinancialRate",
-    "고용률 (employRate)": "employRate",
-    "경제성장률 (economicRate)": "economicRate"
+    "인구": "pop",
+    "고령화율": "olderRate",
+    "1인당 GRDP": "grdp",
+    "재정자립도": "FinancialRate",
+    "고용률": "employRate",
+    "경제성장률": "economicRate"
 }
 
 selected_label = st.sidebar.selectbox("분석할 지표를 선택하세요:", list(metric_dict.keys()))
