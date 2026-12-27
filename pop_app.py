@@ -3,17 +3,14 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 import matplotlib.font_manager as fm
-import os
+
 # 한글 폰트 설정 (나눔고딕)
-#font_path = os.path.join(os.path.dirname(__file__), 'fonts', 'NanumGothic.ttf')
-font_path = 'fonts/NanumGothic.ttf'
-fm.fontManager.addfont(font_path)
-if os.path.exists(font_path):
-    font_name = fm.FontProperties(fname=font_path).get_name()
-    plt.rc('font', family=font_name)
-    plt.rcParams['axes.unicode_minus'] = False # 마이너스 기호 깨짐 방지
-else:
-    plt.rc('font', family='sans-serif')
+try:
+    fm.fontManager.addfont('/usr/share/fonts/truetype/nanum/NanumGothic.ttf')
+    plt.rc('font', family='NanumGothic')
+except:
+    pass
+plt.rc('axes', unicode_minus=False)
 
 # 데이터 로드 및 결측치 처리
 @st.cache_data
@@ -32,11 +29,12 @@ st.sidebar.header("⚙️ 시각화 설정")
 
 # 변수 선택 매핑
 metric_dict = {
-    "고령화율": "olderRate",
-    "1인당 GRDP": "grdp",
-    "재정자립도": "FinancialRate",
-    "고용률": "employRate",
-    "경제성장률": "economicRate"
+    "인구 (pop)": "pop",
+    "고령화율 (olderRate)": "olderRate",
+    "1인당 GRDP (grdp)": "grdp",
+    "재정자립도 (FinancialRate)": "FinancialRate",
+    "고용률 (employRate)": "employRate",
+    "경제성장률 (economicRate)": "economicRate"
 }
 
 selected_label = st.sidebar.selectbox("분석할 지표를 선택하세요:", list(metric_dict.keys()))
@@ -45,6 +43,27 @@ selected_metric = metric_dict[selected_label]
 # 2025년 데이터 필터링 및 정렬
 df_2025 = df[df['year'] == 2025].copy()
 df_2025_sorted = df_2025.sort_values(by=selected_metric, ascending=False)
+
+# 평균값 계산
+avg_total = df_2025[selected_metric].mean()
+avg_capital = df_2025[df_2025['isCapital'] == '수도권'][selected_metric].mean()
+avg_non_capital = df_2025[df_2025['isCapital'] == '비수도권'][selected_metric].mean()
+
+# 상단에 요약 Metric 표시
+st.subheader(f"📈 2025년 {selected_label} 요약 통계")
+col1, col2, col3 = st.columns(3)
+
+# 천 단위 구분 기호와 소수점 둘째 자리까지 포맷팅
+if selected_metric in ['pop', 'grdp']:
+    col1.metric("전체 평균", f"{avg_total:,.1f}")
+    col2.metric("수도권 평균", f"{avg_capital:,.1f}")
+    col3.metric("비수도권 평균", f"{avg_non_capital:,.1f}")
+else:
+    col1.metric("전체 평균", f"{avg_total:.2f}%")
+    col2.metric("수도권 평균", f"{avg_capital:.2f}%")
+    col3.metric("비수도권 평균", f"{avg_non_capital:.2f}%")
+
+st.markdown("---")
 
 # 시각화
 st.subheader(f"📊 지역별 {selected_label} 비교")
