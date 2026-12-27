@@ -5,11 +5,14 @@ import seaborn as sns
 import matplotlib.font_manager as fm
 
 # 한글 폰트 설정 (나눔고딕)
+#font_path = os.path.join(os.path.dirname(__file__), 'fonts', 'NanumGothic.ttf')
+font_path = 'fonts/NanumGothic.ttf'
+fm.fontManager.addfont(font_path)
 try:
-    fm.fontManager.addfont('/usr/share/fonts/truetype/nanum/NanumGothic.ttf')
+    fm.fontManager.addfont('fm.fontManager.addfont(font_path)')
     plt.rc('font', family='NanumGothic')
 except:
-    pass
+    plt.rc('font', family='sans-serif')
 plt.rc('axes', unicode_minus=False)
 
 # 데이터 로드 및 결측치 처리
