@@ -3,7 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 import matplotlib.font_manager as fm
-
+import os
 # 한글 폰트 설정 (나눔고딕)
 font_path = 'fonts/NanumGothic.ttf'
 fm.fontManager.addfont(font_path)
